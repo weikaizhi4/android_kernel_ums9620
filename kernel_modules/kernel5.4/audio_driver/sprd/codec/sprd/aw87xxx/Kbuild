@@ -1,0 +1,24 @@
+#
+# snd-soc-sprd-codec-aw87xxx.ko
+#
+# Kbuild: for kernel building external module
+#
+# AWINIC AW87XXX Smart K PA, taken from the Unisoc BSP
+# (bsp/modules/kernel5.4/audio_driver/sprd/codec/sprd/aw87xxx).  The driver is
+# self-contained: it only uses generic kernel APIs and is driven over I2C.
+#
+
+KO_MODULE_NAME := snd-soc-sprd-codec-aw87xxx
+KO_MODULE_PATH := $(src)
+KO_MODULE_SRC  :=
+
+ccflags-y += -I$(KO_MODULE_PATH)
+
+KO_MODULE_SRC += $(wildcard $(KO_MODULE_PATH)/*.c)
+
+#
+# Final Objects
+#
+obj-m := $(KO_MODULE_NAME).o
+# Comment it if the only object file has the same name with module
+$(KO_MODULE_NAME)-y := $(patsubst $(src)/%.c,%.o,$(KO_MODULE_SRC))

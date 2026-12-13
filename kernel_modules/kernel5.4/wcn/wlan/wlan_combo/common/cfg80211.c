@@ -116,7 +116,7 @@ out:
 
 	pr_debug("%s %pM %pM\n", p, &buf[4], &buf[10]);
 }
-EXPORT_SYMBOL(sprd_dump_frame_prot_info);
+/* already exported by drivers/unisoc_platform/wlan/common/cfg80211.c */
 
 static void cfg80211_do_work(struct work_struct *work)
 {

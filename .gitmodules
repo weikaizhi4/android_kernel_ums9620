@@ -1,7 +1,3 @@
-[submodule "nomount"]
-	path = nomount
-	url = https://github.com/maxsteeel/nomount.git
-[submodule "ReSukiSU"]
-	path = ReSukiSU
-	url = https://github.com/ReSukiSU/ReSukiSU
-	branch = main
+[submodule "KernelSU"]
+	path = KernelSU
+	url = https://github.com/Baka-SU/BakaSU.git

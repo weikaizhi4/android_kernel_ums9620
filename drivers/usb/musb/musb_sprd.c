@@ -108,8 +108,6 @@ int dwc3_sprd_probe_finish(void)
 }
 #endif
 
-extern bool oplus_get_bc12_done_sprd(void);
-extern int oplus_get_charger_type_sprd(void);
 static void musb_sprd_release_all_request(struct musb *musb);
 static void sprd_musb_enable(struct musb *musb)
 {
@@ -758,17 +756,12 @@ static bool musb_sprd_is_connect_host(struct sprd_glue *glue)
 	enum power_supply_type type = POWER_SUPPLY_TYPE_UNKNOWN;
 	int cnt = 40;
 
-	do {
-		if (oplus_get_bc12_done_sprd()) {
-			type = oplus_get_charger_type_sprd();
-			break;
-		}
-		dev_err(glue->dev, "%s type = %d done = %d\n", __func__,
-							(int)type, oplus_get_bc12_done_sprd());
-		msleep(500);
-	} while (--cnt > 0 && glue->vbus_active);
-	dev_err(glue->dev, "%s type = %d done = %d\n", __func__,
-							(int)type, oplus_get_bc12_done_sprd());
+	/*
+	 * The oplus BC1.2 hooks this used to poll only exist in the OPPO/realme
+	 * charger stack (drivers/power/oplus), which is not part of this board.
+	 * Leave the type unknown, same as when the oplus driver is absent.
+	 */
+	(void)cnt;
 /*
 	if ((type == UNKNOWN_TYPE) && (usb_phy->flags & CHARGER_2NDDETECT_ENABLE)) {
 		if (extcon_get_state(glue->edev, EXTCON_USB))

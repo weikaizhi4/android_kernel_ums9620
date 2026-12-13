@@ -77,7 +77,7 @@
 
 #if !defined(HW_AX2) && !defined(HW_AX3)
 #error No HW architecture series defined. Either HW_AX2 or HW_AX3 must be defined
-#elseif defined(HW_AX2) && defined(HW_AX3)
+#elif defined(HW_AX2) && defined(HW_AX3)
 #error Invalid HW architecture series define. Only one of HW_AX2 or HW_AX3 must be defined.
 #endif
 

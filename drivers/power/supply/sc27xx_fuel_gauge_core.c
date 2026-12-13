@@ -1372,7 +1372,7 @@ static int data_average_method(int data)
 static int sc27xx_fgu_get_capacity(struct sc27xx_fgu_data *data, int *cap)
 {
 	int ret, cur_clbcnt, delta_clbcnt, delta_cap, temp_cap, total_mah, avg_temp;
-	//static int last_fgu_cap = SC27XX_FGU_MAGIC_NUMBER;
+	static int last_fgu_cap = SC27XX_FGU_MAGIC_NUMBER;
 
 	/* Get current coulomb counters firstly */
 	ret = sc27xx_fgu_get_clbcnt(data, &cur_clbcnt);

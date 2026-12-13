@@ -57,6 +57,19 @@ extern void oplus_gauge_init(struct oplus_gauge_chip *chip);
 extern int oplus_chg_get_voocphy_support(void);
 extern int oplus_force_get_subboard_temp(void);
 
+#if !IS_ENABLED(CONFIG_OPLUS_CHG)
+/*
+ * This board does not ship the OPPO/realme charger stack (drivers/power/oplus),
+ * but the shared battery framework calls into it unconditionally.  Provide the
+ * three entry points as no-ops so the tree links; they can be dropped once the
+ * battery path is replaced by the Unisoc one.
+ */
+void oplus_gauge_init(struct oplus_gauge_chip *chip) { }
+int oplus_chg_get_voocphy_support(void) { return 0; }
+int oplus_force_get_subboard_temp(void) { return -1; }
+#endif
+
+
 struct iio_channel	*batt_id = NULL;
 int fuelgauge_apply = 0;
 int batt_id_fast_chcek = 0;

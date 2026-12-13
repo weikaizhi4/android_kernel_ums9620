@@ -28,7 +28,7 @@
 #include <linux/sched.h>
 #include <linux/version.h>
 #include <linux/i2c.h>
-#include <../../../../../bsp/kernel5.4/kernel5.4/include/linux/hardware_info.h>
+#include <linux/hardware_info.h>
 
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 4, 0))
 #include <video/sprd_mmsys_pw_domain.h>

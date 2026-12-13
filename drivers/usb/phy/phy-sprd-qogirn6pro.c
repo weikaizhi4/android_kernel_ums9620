@@ -30,6 +30,16 @@
 #include <dt-bindings/soc/sprd,qogirn6pro-regs.h>
 #include <linux/usb/sprd_usbm.h>
 
+/* The musb glue only ever consumes this as a hint for its I2S clock setup;
+ * the definition is missing from the published tree, keep a real flag so the
+ * call site stays meaningful. */
+static bool musb_utmi_60m;
+void musb_set_utmi_60m_flag(bool flag)
+{
+	musb_utmi_60m = flag;
+}
+
+
 struct sprd_hsphy {
 	struct device		*dev;
 	struct usb_phy		phy;
